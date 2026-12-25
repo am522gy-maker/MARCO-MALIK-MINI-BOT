@@ -98,13 +98,12 @@ function mount(app, express, ctx) {
         res.set("Cache-Control", "no-store");
         const phone = clean((req.body || {}).phone);
         if (phone.length < 10 || phone.length > 15) return res.status(400).json({ error: "Invalid phone number. Use the full number with country code, digits only." });
-        if (store.limited("pair2:" + ip(req), 10, 10 * 60 * 1000)) return res.status(429).json({ error: "Too many pairing requests. Wait a few minutes." });
         try {
             const code = await s2.pair(phone, { source: "web", ip: ip(req) });
             res.json({ success: true, server: 2, code });
         } catch (e) {
             const already = /already linked/i.test(e.message);
-            res.status(already ? 409 : 400).json({ error: e.message, already });
+            res.status(already ? 409 : 400).json({ error: e.message, already, alreadyLinked: already, retryable: !already });
         }
     });
 

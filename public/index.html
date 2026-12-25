@@ -96,17 +96,18 @@ $('srvToggle').onclick=()=>{$('srvToggle').classList.remove('need');openServers(
 document.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{pick(Number(b.dataset.s));$('srvToggleText').textContent='SERVER '+server;openServers(false)});
 if(server){pick(server);$('srvToggleText').textContent='SERVER '+server}
 function needServer(out){if(server)return false;openServers(true);$('srvToggle').classList.add('need');note(out,'⬆️ First tap SERVER and choose Server 1 or Server 2','err');return true}
-async function status(){try{const s=await(await fetch('/api/status',{cache:'no-store'})).json();
+ async function status(){try{const s=await(await fetch('/api/status',{cache:'no-store'})).json();
  $('d1').classList.toggle('g',s.server1.online>0);$('t1').textContent=`Server 1: ${s.server1.count} connected, ${s.server1.online} online`;
  $('d2').classList.toggle('g',s.server2.online>0);$('t2').textContent=`Server 2: ${s.server2.count} connected, ${s.server2.online} online`;
  $('b1').textContent=s.server1.online?'● LIVE':'● IDLE';$('b2').textContent=s.server2.online?'● LIVE':'● IDLE'}catch{}}
 status();setInterval(status,15000);
-$('pairBtn').onclick=async()=>{if(needServer($('pairOut')))return;const phone=$('phone').value.replace(/\D/g,'');if(phone.length<10)return note($('pairOut'),'Enter full number with country code','err');
+ $('pairBtn').onclick=async()=>{if(needServer($('pairOut')))return;const phone=$('phone').value.replace(/\D/g,'');if(phone.length<10)return note($('pairOut'),'Enter full number with country code','err');
  const b=$('pairBtn');b.disabled=true;b.textContent='⏳ Please wait...';$('pairOut').innerHTML='';
- try{const r=await fetch(server===2?'/pair2':'/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');
+ const ac=new AbortController();const stop=setTimeout(()=>ac.abort(),90000);
+ try{const r=await fetch(server===2?'/pair2':'/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone}),signal:ac.signal});const d=await r.json();if(!r.ok){const e=new Error(d.error||'Pairing failed');e.already=Boolean(d.already||d.alreadyLinked);throw e;}
   $('pairOut').innerHTML=`<div style="text-align:center;margin-top:10px;font-weight:700">${NAME[server]}</div><div class="code" id="pairCode">${d.code}</div><button class="btn ghost" id="copyPairCode" type="button" style="width:100%;margin-top:10px">📋 COPY PAIRING CODE</button><div class="msg ok">Enter this code in WhatsApp. After linking you will receive a welcome message with your settings login code.</div>`;
   $('copyPairCode').onclick=async()=>{const code=$('pairCode').textContent.trim();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(code)}else{const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(!document.execCommand('copy'))throw new Error('copy failed');ta.remove()}$('copyPairCode').textContent='✅ COPIED';setTimeout(()=>$('copyPairCode').textContent='📋 COPY PAIRING CODE',1800)}catch{const range=document.createRange();range.selectNodeContents($('pairCode'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('copyPairCode').textContent='✅ CODE SELECTED — COPY IT';}}}
- catch(e){note($('pairOut'),String(e.message).replace(/</g,'&lt;'),'err')}b.disabled=false;b.textContent='GET PAIRING CODE'};
+ catch(e){const msg=e.name==='AbortError'?'Server نے 90 سیکنڈ میں جواب نہیں دیا۔ دوبارہ کوشش کریں۔':e.message;if(e.already)note($('pairOut'),`یہ نمبر پہلے ہی ${NAME[server]} سے linked ہے۔ نیا code بنانے سے پہلے WhatsApp → Linked devices میں موجود bot device کو remove/logout کریں، پھر دوبارہ کوشش کریں۔`,'err');else note($('pairOut'),String(msg).replace(/</g,'&lt;'),'err')}finally{clearTimeout(stop);b.disabled=false;b.textContent='GET PAIRING CODE'}};
 let poll;
 $('qrBtn').onclick=async()=>{if(needServer($('qrMsg')))return;clearInterval(poll);const b=$('qrBtn');b.disabled=true;note($('qrMsg'),'⏳ Generating '+NAME[server]+' QR...','ok');
  const base=server===2?'/pair2/qr':'/pair/qr';
@@ -120,5 +121,5 @@ $('qrBtn').onclick=async()=>{if(needServer($('qrMsg')))return;clearInterval(poll
 function draw(t){const bx=$('qrbox');bx.hidden=false;bx.innerHTML='';new QRCode(bx,{text:t,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 $('installBtn').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null}else alert('Chrome menu (⋮) → "Install app" / "Add to Home screen".\niPhone: Share → Add to Home Screen.')};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=5');
 </script></body></html>

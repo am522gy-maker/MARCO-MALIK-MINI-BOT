@@ -244,7 +244,14 @@ function pair(phone, { source = "web", ip = "" } = {}) {
     }
     // supersede any half-finished attempt for this number
     const old = children.get(phone);
-    if (old) { old.removed = true; try { old.child.kill(); } catch { /* ignore */ } }
+    if (old) {
+        old.removed = true;
+        // Remove the record before spawn(). Otherwise spawn() returns the old
+        // child, which still reports the previous requestId and leaves the
+        // second website click waiting forever for a code.
+        children.delete(phone);
+        try { old.child.kill(); } catch { /* ignore */ }
+    }
     for (const [id, p] of pending) if (p.key === phone) { clearTimeout(p.timer); pending.delete(id); p.reject(new Error("Superseded by a new pairing request")); }
     try { fs.rmSync(sessionDir(phone), { recursive: true, force: true }); } catch { /* ignore */ }
 
