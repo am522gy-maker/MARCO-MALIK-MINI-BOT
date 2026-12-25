@@ -62,10 +62,15 @@ function me(phone) {
         toggles: {},
         texts: {},
         mode: String(st.mode || "public"),
-        hasMenuImage: fs.existsSync(path.join(s2.sessionDir(phone), "assets", "bot.jpg"))
+        hasMenuImage: fs.existsSync(path.join(s2.sessionDir(phone), "assets", "bot.jpg")),
+        hasMenuSong: fs.existsSync(path.join(s2.sessionDir(phone), "assets", "menu-song.mp3"))
     };
     for (const k of Object.keys(TOGGLES2)) out.toggles[k] = Boolean(k in st ? st[k] : DEFAULTS2[k]);
-    for (const k of Object.keys(TEXTS2)) out.texts[k] = st[k] === undefined || st[k] === null ? "" : String(st[k]);
+    for (const k of Object.keys(TEXTS2)) {
+        if (k === "prefix") out.texts[k] = String(st[k] || ".");
+        else if (k === "menutype") out.texts[k] = /^(list|button)$/i.test(String(st[k] || "")) ? String(st[k]).toLowerCase() : "button";
+        else out.texts[k] = st[k] === undefined || st[k] === null ? "" : String(st[k]);
+    }
     return out;
 }
 
@@ -76,7 +81,12 @@ async function apply(phone, body = {}) {
     }
     if (body.texts && typeof body.texts === "object") {
         for (const [k, max] of Object.entries(TEXTS2)) {
-            if (k in body.texts) changes[k] = String(body.texts[k] || "").slice(0, max).trim();
+            if (k in body.texts) {
+                const value = String(body.texts[k] || "").trim();
+                if (k === "prefix") changes[k] = (value || ".").slice(0, max);
+                else if (k === "menutype") changes[k] = /^(list|button)$/i.test(value) ? value.toLowerCase() : "button";
+                else changes[k] = value.slice(0, max);
+            }
         }
     }
     if (body.mode && MODES2.includes(body.mode)) changes.mode = body.mode;
@@ -117,6 +127,24 @@ function menuImagePath(phone) {
     return fs.existsSync(own) ? own : path.join(require("../panel/paths").ROOT, "server-two", "assets", "bot.jpg");
 }
 
+function setMenuSong(phone, buf) {
+    const dir = path.join(s2.sessionDir(phone), "assets");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "menu-song.mp3"), buf);
+    patch(phone, { menusong: true });
+    return { ok: true };
+}
+
+function resetMenuSong(phone) {
+    fs.rmSync(path.join(s2.sessionDir(phone), "assets", "menu-song.mp3"), { force: true });
+    patch(phone, { menusong: false });
+}
+
+function menuSongPath(phone) {
+    const f = path.join(s2.sessionDir(phone), "assets", "menu-song.mp3");
+    return fs.existsSync(f) ? f : null;
+}
+
 const waits = new Map();
 function ask(phone, msg, timeout = 6000) {
     return new Promise(resolve => {
@@ -133,4 +161,4 @@ function settle(msg) {
     w.resolve(msg);
 }
 
-module.exports = { TOGGLES2, TEXTS2, DEFAULTS2, load, save, patch, me, apply, setMenuImage, resetMenuImage, menuImagePath, settle, settingsFile };
+module.exports = { TOGGLES2, TEXTS2, DEFAULTS2, load, save, patch, me, apply, setMenuImage, resetMenuImage, menuImagePath, setMenuSong, resetMenuSong, menuSongPath, settle, settingsFile };

@@ -253,7 +253,11 @@ function pair(phone, { source = "web", ip = "" } = {}) {
         const timer = setTimeout(() => {
             pending.delete(requestId);
             const rec = children.get(phone);
-            if (rec && !isLinked(phone)) { rec.removed = true; try { rec.child.kill(); } catch { /* ignore */ } }
+            if (rec && !isLinked(phone)) {
+                rec.removed = true;
+                children.delete(phone);
+                try { rec.child.kill(); } catch { /* ignore */ }
+            }
             try { fs.rmSync(sessionDir(phone), { recursive: true, force: true }); } catch { /* ignore */ }
             reject(new Error("Timed out waiting for the Server 2 code. Try again."));
         }, CODE_TIMEOUT_MS);

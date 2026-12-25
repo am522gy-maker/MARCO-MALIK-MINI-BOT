@@ -75,7 +75,15 @@ test("settings bridge: Server 2 toggles/texts/mode are stored in the number's ow
     assert.strictEqual(st.mode, "private");
     const me = bridge.me(phone);
     assert.strictEqual(me.texts.prefix, "!");
+    assert.strictEqual(me.texts.menutype, "button"); // invalid panel value is normalized
     assert.strictEqual(me.toggles.autoview, true); // default ON
+    await bridge.apply(phone, { texts: { prefix: "", menutype: "invalid" } });
+    assert.strictEqual(bridge.me(phone).texts.prefix, "."); // empty prefix must never disable command parsing
+    assert.strictEqual(bridge.me(phone).texts.menutype, "button");
+    bridge.setMenuSong(phone, Buffer.alloc(1200, 1));
+    assert.strictEqual(bridge.me(phone).hasMenuSong, true);
+    bridge.resetMenuSong(phone);
+    assert.strictEqual(bridge.me(phone).hasMenuSong, false);
     await bridge.apply(phone, { texts: { botName: "X".repeat(100) } });
     assert.strictEqual(JSON.parse(fs.readFileSync(s2.settingsFile(phone), "utf8")).botName.length, 60);
 });

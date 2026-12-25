@@ -39,9 +39,11 @@
 <div id="app2" hidden>
  <div class="card"><div class="row"><div><h3 id="who2"></h3><span id="on2"></span> <span style="color:#b45cff;font-weight:700">· SERVER 2</span></div><button class="btn ghost sm" id="sw2" style="flex:none">🔁 Server</button><button class="btn ghost sm" id="lo2" style="flex:none">Logout</button></div><div class="grid" style="margin-top:12px" id="st2"></div></div>
  <div class="card"><h3>🎨 Customize</h3><label>Bot name (menu, captions and WhatsApp profile name)</label><input id="s2Name" maxlength="60" placeholder="e.g. MARCO MALIK MINI BOT"><label>Prefix (e.g. . ! #)</label><input id="s2Prefix" maxlength="3" placeholder=".">
- <label>Menu type (optional)</label><input id="s2Menutype" maxlength="10" placeholder="document / image">
+ <label>Menu type</label><select id="s2Menutype"><option value="button">Button menu</option><option value="list">Text/list menu</option></select>
  <label>Mode</label><select id="s2Mode"><option value="public">Public — everyone</option><option value="private">Private — only me</option><option value="self">Self — only my number</option></select>
  <label>Bot / menu picture (also updates your WhatsApp profile photo)</label><div class="row"><img id="mi2" style="max-width:140px;border-radius:12px;border:1px solid var(--line);flex:none;visibility:hidden" onerror="this.style.visibility='hidden'"><div><label class="btn sm" style="margin:0">🖼️ Choose picture<input type="file" id="mf2" accept="image/*" hidden></label> <button class="btn ghost sm" id="mr2">Reset</button></div></div></div>
+ <div class="card"><h3>🎵 Menu song</h3><p style="color:var(--mut);font-size:13px;margin-top:0">Upload an MP3/M4A song to send below the Server 2 menu.</p>
+ <audio id="sa2" controls style="width:100%" hidden></audio><div class="row" style="margin-top:8px"><label class="btn sm" style="margin:0;flex:none">🎶 Upload song<input type="file" id="sf2" accept="audio/*" hidden></label><button class="btn ghost sm" id="sr2" style="flex:none">Remove</button></div></div>
  <div class="card"><h3>🛡️ Protection &amp; Automation</h3><div id="sw2t"></div></div>
  <div class="card"><button class="btn" id="sv2" style="width:100%">💾 SAVE ALL</button><div id="sm2"></div>
   <p style="color:var(--mut);font-size:12px;margin-bottom:0">Commands on Server 2: <b>.theme &lt;name&gt;</b> (chat/group theme), reply a picture with <b>.wallpaper</b>, <b>.settingscode</b>.</p></div>
@@ -78,7 +80,7 @@ function open2(){clearInterval(t1);$('pick').hidden=true;$('app').hidden=true;$(
 async function load2(){let m;try{m=await api('/api/user/s2/me')}catch(e){msg('pm',e.message,'err');return back()}$('who2').textContent='+'+m.phone;
  $('on2').innerHTML=m.online?'<span style="color:#7dffb0">● ONLINE</span>':m.running?'<span style="color:#ffb347">● STARTING</span>':'<span style="color:#ff6070">● OFFLINE (reconnecting)</span>';
  $('st2').innerHTML=`<div class="stat"><b>${m.online?'YES':'NO'}</b>Online</div>`;
- $('mi2').src='/api/user/s2/menu-image?'+Date.now();$('mi2').style.visibility='visible';
+ $('mi2').src='/api/user/s2/menu-image?'+Date.now();$('mi2').style.visibility='visible';if(m.hasMenuSong){$('sa2').src='/api/user/s2/menu-song?'+Date.now();$('sa2').hidden=false}
  $('s2Name').value=m.texts.botName||'';$('s2Prefix').value=m.texts.prefix||'';$('s2Menutype').value=m.texts.menutype||'';$('s2Mode').value=m.mode;
  const L2=m.labels||{};$('sw2t').innerHTML=Object.keys(L2).map(k=>`<div class="sw"><div>${L2[k][0]}<small>${L2[k][1]}</small></div><label class="tg"><input type="checkbox" data-k2="${k}" ${m.toggles[k]?'checked':''}><span></span></label></div>`).join('');
  logs2();t2=setInterval(async()=>{logs2();try{const x=await api('/api/user/s2/me');$('st2').innerHTML=`<div class="stat"><b>${x.online?'YES':'NO'}</b>Online</div>`;$('on2').innerHTML=x.online?'<span style="color:#7dffb0">● ONLINE</span>':x.running?'<span style="color:#ffb347">● STARTING</span>':'<span style="color:#ff6070">● OFFLINE (reconnecting)</span>'}catch{}},5000)}

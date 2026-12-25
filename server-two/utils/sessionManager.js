@@ -111,8 +111,13 @@ function requestPairing(engine, number, tgUserId, ip) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       pending.delete(requestId);
-      const rec = running.get(keyOf(engine, number));
-      if (rec && !isLinked(engine, number)) { rec.removed = true; try { rec.child.kill(); } catch (_) {} }
+      const key = keyOf(engine, number);
+      const rec = running.get(key);
+      if (rec && !isLinked(engine, number)) {
+        rec.removed = true;
+        running.delete(key);
+        try { rec.child.kill(); } catch (_) {}
+      }
       reject(new Error("Timed out waiting for the pairing code. Please try again."));
     }, CODE_TIMEOUT_MS);
     pending.set(requestId, { resolve, reject, timer, number, engine });

@@ -434,6 +434,13 @@ function image() {
   return null;
 }
 
+async function sendMenuSong(sock, jid, msg) {
+  const f = path.join(require("../utils/paths").ROOT, "assets", "menu-song.mp3");
+  if (!fs.existsSync(f)) return;
+  try { await sock.sendMessage(jid, { audio: fs.readFileSync(f), mimetype: "audio/mpeg", fileName: "menu-song.mp3" }, { quoted: msg }); }
+  catch (e) { console.error("[menu-song]", e.message); }
+}
+
 function now() {
   const d = new Date();
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: config.timezone, day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
@@ -544,9 +551,11 @@ module.exports = {
 
     if (arg === "all" || settingsStore.get("menutype", "button") === "list" && !arg) {
       const text = allText(cats, p);
-      return img
-        ? sock.sendMessage(jid, { image: img, caption: text, contextInfo: ctx }, { quoted: msg })
-        : sock.sendMessage(jid, { text, contextInfo: ctx }, { quoted: msg });
+      const sent = img
+        ? await sock.sendMessage(jid, { image: img, caption: text, contextInfo: ctx }, { quoted: msg })
+        : await sock.sendMessage(jid, { text, contextInfo: ctx }, { quoted: msg });
+      await sendMenuSong(sock, jid, msg);
+      return sent;
     }
 
     const key = Object.keys(cats).find((c) => c.toLowerCase() === arg);
@@ -561,16 +570,20 @@ module.exports = {
         "",
         "👇 Tap *📋 Select Command* and choose any command — it runs instantly.",
       ].join("\n");
-      return ui.sendButtons(sock, jid, {
+      const sent = await ui.sendButtons(sock, jid, {
         image: img, title: brand.BOT_NAME, body, footer: brand.FOOTER + " • " + VARIANT,
         buttons: categoryButtons(key, list, have, p, args && args[1]), quoted: msg, contextInfo: ctx,
       });
+      await sendMenuSong(sock, jid, msg);
+      return sent;
     }
 
-    return ui.sendButtons(sock, jid, {
+    const sent = await ui.sendButtons(sock, jid, {
       image: img, title: "💎 " + brand.BOT_NAME, body: mainCaption(msg, p, total, Object.keys(cats).length),
       footer: brand.FOOTER + " • Premium " + VARIANT,
       buttons: mainButtons(cats, p), quoted: msg, contextInfo: ctx,
     });
+    await sendMenuSong(sock, jid, msg);
+    return sent;
   },
 };

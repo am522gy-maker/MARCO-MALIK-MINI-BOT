@@ -241,6 +241,23 @@ function mount(app, express, ctx) {
         if (fs.existsSync(f)) return res.sendFile(f, { headers: { "Cache-Control": "no-store" } });
         res.status(404).end();
     });
+    app.post("/api/user/s2/menu-song", user, (req, res) => {
+        try {
+            const b = String((req.body || {}).base64 || "").replace(/^data:[^,]+,/, "");
+            const buf = Buffer.from(b, "base64");
+            if (buf.length < 1000 || buf.length > 9 * 1024 * 1024) throw new Error("Song must be an audio file under 9 MB");
+            bridge.setMenuSong(req.phone, buf);
+            res.json({ ok: true });
+        } catch (e) { res.status(400).json({ error: e.message }); }
+    });
+    app.delete("/api/user/s2/menu-song", user, (req, res) => {
+        try { bridge.resetMenuSong(req.phone); res.json({ ok: true }); } catch (e) { res.status(400).json({ error: e.message }); }
+    });
+    app.get("/api/user/s2/menu-song", user, (req, res) => {
+        const f = bridge.menuSongPath(req.phone);
+        if (f) return res.sendFile(f, { headers: { "Cache-Control": "no-store" } });
+        res.status(404).end();
+    });
     app.get("/api/user/s2/logs", user, (req, res) => res.json({ events: logger.recentEvents({ phone: req.phone, n: 150 }).filter(e => e.server === 2) }));
 }
 
