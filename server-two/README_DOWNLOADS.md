@@ -5,9 +5,10 @@
 - `.ig <link>` - Instagram reel/post/carousel.
 - `.apk <app name | package id>` - real APK file from Aptoide, up to 2000 MB.
 
-yt-dlp is downloaded automatically into `./bin` on first use (needs internet access to github.com).
+yt-dlp is installed in the Railway image with its current default/EJS support. The bot also enables the GitHub EJS component and retries with compatible YouTube player clients. If the host does not have the binary, it still downloads a standalone copy into `./bin` on first use (needs internet access to github.com).
 
 ## If YouTube says "Sign in to confirm you're not a bot" / Instagram says "login required"
 Datacenter IPs get blocked. Export cookies from a browser where you are logged in
-(extension "Get cookies.txt LOCALLY"), save as Netscape `cookies.txt` and put it in the project root
-(or `cookies_youtube.txt` / `cookies_instagram.txt`). Optional env: `YT_COOKIES_FILE`, `IG_COOKIES_FILE`, `YT_DLP_PROXY`.
+(extension "Get cookies.txt LOCALLY"), save as Netscape `cookies.txt`. On Railway, place it on the persistent volume as `/data/cookies.txt` or set `YT_COOKIES_FILE=/data/cookies.txt`; the bot also accepts `cookies_youtube.txt`. Optional env: `IG_COOKIES_FILE`, `YT_DLP_PROXY`.
+
+No software can guarantee YouTube downloads from every Railway/datacenter IP without valid cookies or a working proxy. Never paste cookies into GitHub; add them only to the private Railway Volume or a secret-mounted file.

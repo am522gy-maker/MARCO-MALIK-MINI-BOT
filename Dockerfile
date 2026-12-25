@@ -18,7 +18,7 @@ RUN apt-get update \
 
 # Keep a local YouTube downloader available when third-party converter APIs
 # are unavailable or return an expired link.
-RUN python3 -m pip install --break-system-packages --no-cache-dir yt-dlp
+RUN python3 -m pip install --break-system-packages --no-cache-dir "yt-dlp[default]"
 
 # npm sometimes rewrites GitHub URLs to ssh, which has no keys inside a
 # container. Force plain https so the install works anywhere.

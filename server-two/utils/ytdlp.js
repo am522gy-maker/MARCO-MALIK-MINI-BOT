@@ -99,9 +99,12 @@ async function getYtDlp() {
 }
 
 function cookiesFor(kind) {
+  const dataDir = process.env.DATA_DIR || "";
   const files = [
     kind === "instagram" ? process.env.IG_COOKIES_FILE : null,
     process.env.YT_COOKIES_FILE,
+    dataDir ? path.join(dataDir, kind === "instagram" ? "cookies_instagram.txt" : "cookies_youtube.txt") : null,
+    dataDir ? path.join(dataDir, "cookies.txt") : null,
     path.join(ROOT, kind === "instagram" ? "cookies_instagram.txt" : "cookies_youtube.txt"),
     path.join(ROOT, "cookies.txt"),
   ].filter(Boolean);
@@ -143,6 +146,8 @@ async function download(url, o) {
     "--socket-timeout", "30",
     "--ffmpeg-location", kit.ffmpegBin(),
     "--js-runtimes", "node",
+    "--remote-components", "ejs:github",
+    "--extractor-args", "youtube:player_client=android,web",
     "--format", format,
     "--merge-output-format", "mp4",
     "--max-filesize", String(maxBytes),
@@ -181,9 +186,8 @@ async function download(url, o) {
     await attempt(args);
   } catch (e) {
     // Older yt-dlp builds do not know --js-runtimes: retry without it.
-    if (/no such option: --js-runtimes|unrecognized arguments: --js-runtimes/i.test(e.message)) {
-      const i = args.indexOf("--js-runtimes");
-      args = args.filter((_, idx) => idx !== i && idx !== i + 1);
+    if (/no such option: --js-runtimes|unrecognized arguments: --js-runtimes|no such option: --remote-components|unrecognized arguments: --remote-components|no such option: --extractor-args|unrecognized arguments: --extractor-args/i.test(e.message)) {
+      args = args.filter((arg, idx) => !["--js-runtimes", "--remote-components", "--extractor-args"].includes(arg) && !["--js-runtimes", "--remote-components", "--extractor-args"].includes(args[idx - 1]));
       await attempt(args).catch((e2) => { throw new Error(friendlyError(e2.message)); });
     } else {
       throw new Error(friendlyError(e.message));
@@ -224,6 +228,8 @@ async function downloadAudio(url, o) {
     "--retries", "4", "--fragment-retries", "4", "--socket-timeout", "30",
     "--ffmpeg-location", kit.ffmpegBin(),
     "--js-runtimes", "node",
+    "--remote-components", "ejs:github",
+    "--extractor-args", "youtube:player_client=android,web",
     "-f", "bestaudio[ext=m4a]/bestaudio/best",
     "-x", "--audio-format", "mp3", "--audio-quality", "5",
     "--max-filesize", String(maxBytes),
@@ -244,9 +250,8 @@ async function downloadAudio(url, o) {
   });
   try { await attempt(args); }
   catch (e) {
-    if (/no such option: --js-runtimes|unrecognized arguments: --js-runtimes/i.test(e.message)) {
-      const i = args.indexOf("--js-runtimes");
-      args = args.filter((_, idx) => idx !== i && idx !== i + 1);
+    if (/no such option: --js-runtimes|unrecognized arguments: --js-runtimes|no such option: --remote-components|unrecognized arguments: --remote-components|no such option: --extractor-args|unrecognized arguments: --extractor-args/i.test(e.message)) {
+      args = args.filter((arg, idx) => !["--js-runtimes", "--remote-components", "--extractor-args"].includes(arg) && !["--js-runtimes", "--remote-components", "--extractor-args"].includes(args[idx - 1]));
       await attempt(args).catch((e2) => { throw new Error(friendlyError(e2.message)); });
     } else throw new Error(friendlyError(e.message));
   }
