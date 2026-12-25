@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings — 3X LEGENDS</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#b00014">
+<link rel="stylesheet" href="/theme.css"><style>
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sbtn{display:flex;flex-direction:column;gap:6px;align-items:center;padding:18px 10px;border-radius:16px;border:2px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font:inherit;cursor:pointer;transition:.2s}
+.sbtn b{font-size:17px;letter-spacing:1px}.sbtn span{font-size:12px;color:var(--mut);text-align:center}.sbtn small{font-size:12px;font-weight:700}
+.sbtn:active{transform:scale(.97)}
+.sbtn.on{border-color:#2ee66b;box-shadow:0 0 18px rgba(46,230,107,.5)}
+.sbtn.off{opacity:.6;cursor:not-allowed}
+.sbtn .s1{color:#4fc3ff}.sbtn .s2{color:#b45cff}
+</style></head><body><canvas id="fx"></canvas><div class="vig"></div><div class="wrap">
+<h1 class="glow" style="text-align:center;margin:10px 0">⚙️ 3X LEGENDS — SETTINGS</h1>
+
+<div id="login" class="card"><p style="color:var(--mut);margin-top:0">Login with the number you connected and the code the bot sent you on WhatsApp. <b>The same code works for Server 1 and Server 2.</b></p>
+<label>WhatsApp number</label><input id="ph" inputmode="numeric" placeholder="923001234567"><label>Login code</label><input id="cd" placeholder="ABCD-1234" autocapitalize="characters">
+<div style="margin-top:14px"><button class="btn" style="width:100%" id="lg">LOGIN</button></div><div id="lm"></div><p style="font-size:13px;color:var(--mut)">Lost your code? Send <b>.settingscode</b> to the bot from your number (works on both servers).</p><a href="/" style="color:var(--red)">← Back to home</a></div>
+
+<div id="pick" class="card" hidden><h3 style="margin-top:0">🖥️ Which server is your number connected to?</h3>
+<p style="color:var(--mut);margin:0">Your number <b id="pkPhone"></b> — the bot checked live which server it is running on. Choose that server to edit its settings.</p>
+<div class="srv">
+ <button class="sbtn" data-s="1" id="pk1"><b class="s1">🔷 SERVER 1</b><span>3X LEGENDS MINI BOT</span><small id="ps1">checking…</small></button>
+ <button class="sbtn" data-s="2" id="pk2"><b class="s2">🟣 SERVER 2</b><span>MARCO MALIK MINI BOT</span><small id="ps2">checking…</small></button>
+</div><div id="pm"></div><div style="text-align:center;margin-top:12px"><button class="btn ghost sm" id="plo">Logout</button></div></div>
+
+<!-- ===== SERVER 1 ===== -->
+<div id="app" hidden>
+ <div class="card"><div class="row"><div><h3 id="who"></h3><span id="on"></span> <span style="color:#4fc3ff;font-weight:700">· SERVER 1</span></div><button class="btn ghost sm" id="sw1" style="flex:none">🔁 Server</button><button class="btn ghost sm" id="lo" style="flex:none">Logout</button></div><div class="grid" style="margin-top:12px" id="st"></div></div>
+ <div class="card"><h3>🎨 Customize</h3><label>Bot name</label><input id="botName" maxlength="60" placeholder="Your bot name"><label>Owner name</label><input id="ownerName" maxlength="40"><label>Age (shown in menu)</label><input id="age" maxlength="3" inputmode="numeric" placeholder="e.g. 22"><label>Prefix (e.g. . ! #)</label><input id="prefix" maxlength="3" placeholder=".">
+ <label>Mode</label><select id="mode"><option value="public">Public — everyone</option><option value="private">Private — only me</option><option value="group">Groups only</option></select>
+ <label>Bot / menu picture (also updates your WhatsApp profile photo)</label><div class="row"><img id="mi" src="/api/user/menu-image" style="max-width:140px;border-radius:12px;border:1px solid var(--line);flex:none"><div><label class="btn sm" style="margin:0">🖼️ Choose picture<input type="file" id="mf" accept="image/*" hidden></label> <button class="btn ghost sm" id="mr">Reset</button></div></div></div>
+ <div class="card"><h3>🎵 Menu song</h3><p style="color:var(--mut);font-size:13px;margin-top:0">Your own song/voice is sent under the menu every time someone opens it.</p>
+ <audio id="sa" controls style="width:100%" hidden></audio><div class="row" style="margin-top:8px"><label class="btn sm" style="margin:0;flex:none">🎶 Upload song (mp3/m4a)<input type="file" id="sf" accept="audio/*" hidden></label><button class="btn ghost sm" id="sr" style="flex:none">Remove</button></div></div>
+ <div class="card"><h3>🛡️ Protection &amp; Automation</h3><div id="sw"></div>
+ <label>Auto status reply text</label><input id="autostatusreplytext" maxlength="200" placeholder="🔥 Nice status!"></div>
+ <div class="card"><button class="btn" id="sv" style="width:100%">💾 SAVE ALL</button><div id="sm"></div></div>
+ <div class="card"><h3>🔴 Live activity (your bot)</h3><div class="log" id="ev"></div></div></div>
+
+<!-- ===== SERVER 2 ===== -->
+<div id="app2" hidden>
+ <div class="card"><div class="row"><div><h3 id="who2"></h3><span id="on2"></span> <span style="color:#b45cff;font-weight:700">· SERVER 2</span></div><button class="btn ghost sm" id="sw2" style="flex:none">🔁 Server</button><button class="btn ghost sm" id="lo2" style="flex:none">Logout</button></div><div class="grid" style="margin-top:12px" id="st2"></div></div>
+ <div class="card"><h3>🎨 Customize</h3><label>Bot name (menu, captions and WhatsApp profile name)</label><input id="s2Name" maxlength="60" placeholder="e.g. MARCO MALIK MINI BOT"><label>Prefix (e.g. . ! #)</label><input id="s2Prefix" maxlength="3" placeholder=".">
+ <label>Menu type (optional)</label><input id="s2Menutype" maxlength="10" placeholder="document / image">
+ <label>Mode</label><select id="s2Mode"><option value="public">Public — everyone</option><option value="private">Private — only me</option><option value="self">Self — only my number</option></select>
+ <label>Bot / menu picture (also updates your WhatsApp profile photo)</label><div class="row"><img id="mi2" style="max-width:140px;border-radius:12px;border:1px solid var(--line);flex:none;visibility:hidden" onerror="this.style.visibility='hidden'"><div><label class="btn sm" style="margin:0">🖼️ Choose picture<input type="file" id="mf2" accept="image/*" hidden></label> <button class="btn ghost sm" id="mr2">Reset</button></div></div></div>
+ <div class="card"><h3>🛡️ Protection &amp; Automation</h3><div id="sw2t"></div></div>
+ <div class="card"><button class="btn" id="sv2" style="width:100%">💾 SAVE ALL</button><div id="sm2"></div>
+  <p style="color:var(--mut);font-size:12px;margin-bottom:0">Commands on Server 2: <b>.theme &lt;name&gt;</b> (chat/group theme), reply a picture with <b>.wallpaper</b>, <b>.settingscode</b>.</p></div>
+ <div class="card"><h3>🔴 Live activity (your bot)</h3><div class="log" id="ev2"></div></div></div>
+
+</div><script src="/fx.js"></script><script src="/theme.js"></script><script>
+const $=i=>document.getElementById(i),api=async(u,m='GET',b)=>{const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.statusText);return d};
+const msg=(id,t,c='ok')=>$(id).innerHTML=`<div class="msg ${c}">${String(t).replace(/</g,'&lt;')}</div>`;
+const L={antilink:['Anti-Link','Delete links in groups'],antibadword:['Anti-Bad-Word','Remove bad words'],antispam:['Anti-Spam','Stop spammers'],antitag:['Anti-Tag','Block mass tagging'],anticall:['Anti-Call','Reject incoming calls'],antidelete:['Anti-Delete','Resend deleted messages to you'],autoreact:['Auto React','React to messages'],autoread:['Auto Read','Mark messages read'],autotyping:['Auto Typing','Show typing before replies'],autorecording:['Auto Recording','Show recording status'],alwaysonline:['Always Online','Stay online'],autobio:['Auto Bio','Rotate your WhatsApp bio'],autostatusview:['Auto Status View','View all statuses'],autostatusreact:['Auto Status React','React to statuses'],autostatusreply:['Auto Status Reply','Reply to statuses'],menusong:['Menu Song','Send your song under the menu']};
+let phone='',t1=null,t2=null;
+$('lg').onclick=async()=>{try{const d=await api('/api/user/login','POST',{phone:$('ph').value,code:$('cd').value});phone=String($('ph').value).replace(/\D/g,'');$('lm').innerHTML='';servers()}catch(e){msg('lm',e.message,'err')}};$('cd').onkeydown=e=>e.key==='Enter'&&$('lg').click();
+async function servers(){let s;try{s=await api('/api/user/servers')}catch(e){$('login').hidden=false;$('app').hidden=true;$('app2').hidden=true;$('pick').hidden=true;msg('lm',e.message,'err');return}
+ $('login').hidden=true;$('app').hidden=true;$('app2').hidden=true;$('pick').hidden=false;$('pkPhone').textContent='+'+s.phone;
+ const b=(id,tid,x,fn)=>{$(id).classList.toggle('off',!x.linked);$(id).classList.toggle('on',x.linked);$(id).onclick=x.linked?fn:null;$(tid).textContent=x.linked?(x.online?'✅ CONNECTED — ONLINE':'✅ CONNECTED — OFFLINE (reconnecting)'):'❌ Not connected to this server';$(tid).style.color=x.linked?'#7dffb0':'#ff6070'};
+ b('pk1','ps1',s.server1,open1);b('pk2','ps2',s.server2,open2);
+ if(s.server1.linked&&!s.server2.linked)msg('pm','✅ Your number is on SERVER 1 — tap it to edit.','ok');else if(!s.server1.linked&&s.server2.linked)msg('pm','✅ Your number is on SERVER 2 — tap it to edit.','ok');else if(s.server1.linked&&s.server2.linked)msg('pm','✅ Connected to BOTH servers. Choose one to edit.','ok');else msg('pm','This number is not connected right now.','err')}
+function back(){clearInterval(t1);clearInterval(t2);servers()}$('sw1').onclick=back;$('sw2').onclick=back;
+const lo=async()=>{await api('/api/user/logout','POST');location.reload()};$('plo').onclick=lo;$('lo').onclick=lo;$('lo2').onclick=lo;
+/* ===== SERVER 1 ===== */
+function open1(){clearInterval(t2);$('pick').hidden=true;$('app2').hidden=true;$('app').hidden=false;load1()}
+async function load1(){let m;try{m=await api('/api/user/me')}catch(e){msg('lm',e.message,'err');return back()}$('who').textContent='+'+m.phone;$('on').innerHTML=m.online?'<span style="color:#7dffb0">● ONLINE</span>':'<span style="color:#ff6070">● OFFLINE (reconnecting)</span>';
+ $('st').innerHTML=`<div class="stat"><b>${m.stats.commands}</b>Commands</div><div class="stat"><b>${m.stats.errors}</b>Errors</div>`;
+ for(const k of ['botName','ownerName','age','prefix','autostatusreplytext'])$(k).value=m.texts[k]||'';if(m.hasSong){$('sa').src='/api/user/menu-song?'+Date.now();$('sa').hidden=false}$('mode').value=m.mode;$('mi').src='/api/user/menu-image?'+Date.now();
+ $('sw').innerHTML=Object.keys(L).map(k=>`<div class="sw"><div>${L[k][0]}<small>${L[k][1]}</small></div><label class="tg"><input type="checkbox" data-k="${k}" ${m.toggles[k]?'checked':''}><span></span></label></div>`).join('');logs1();t1=setInterval(logs1,5000)}
+async function logs1(){try{const d=await api('/api/user/logs');$('ev').innerHTML=d.events.filter(e=>e.status!=='start').reverse().map(e=>`<div class="${e.status==='error'?'e':e.status==='ok'?'o':'w'}">${new Date(e.t).toLocaleTimeString()} ${e.type}${e.cmd?' .'+e.cmd:''} → ${e.status}${e.error?' | '+e.error:''}</div>`).join('')||'No activity yet'}catch{}}
+$('sv').onclick=async()=>{const toggles={};document.querySelectorAll('[data-k]').forEach(i=>toggles[i.dataset.k]=i.checked);const texts={};for(const k of ['botName','ownerName','age','prefix','autostatusreplytext'])texts[k]=$(k).value;
+ try{const r=await api('/api/user/settings','POST',{toggles,texts,mode:$('mode').value});msg('sm',r.warning||'Saved ✅ — active on your bot now',r.warning?'err':'ok')}catch(e){msg('sm',e.message,'err')}};
+ $('mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=await api('/api/user/menu-image','POST',{base64:r.result});$('mi').src='/api/user/menu-image?'+Date.now();msg('sm',d.warning||'Bot and menu picture updated ✅',d.warning?'err':'ok')}catch(x){msg('sm',x.message,'err')}};r.readAsDataURL(f)};
+ $('mr').onclick=async()=>{try{const d=await api('/api/user/menu-image','DELETE');$('mi').src='/api/user/menu-image?'+Date.now();msg('sm',d.warning||'Bot picture reset ✅',d.warning?'err':'ok')}catch(e){msg('sm',e.message,'err')}};
+$('sf').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>9*1048576)return msg('sm','Song must be under 9 MB','err');const r=new FileReader();r.onload=async()=>{try{await api('/api/user/menu-song','POST',{base64:r.result});$('sa').src='/api/user/menu-song?'+Date.now();$('sa').hidden=false;msg('sm','Menu song saved ✅')}catch(x){msg('sm',x.message,'err')}};r.readAsDataURL(f)};
+$('sr').onclick=async()=>{await api('/api/user/menu-song','DELETE');$('sa').hidden=true;msg('sm','Song removed')};
+/* ===== SERVER 2 ===== */
+function open2(){clearInterval(t1);$('pick').hidden=true;$('app').hidden=true;$('app2').hidden=false;load2()}
+async function load2(){let m;try{m=await api('/api/user/s2/me')}catch(e){msg('pm',e.message,'err');return back()}$('who2').textContent='+'+m.phone;
+ $('on2').innerHTML=m.online?'<span style="color:#7dffb0">● ONLINE</span>':m.running?'<span style="color:#ffb347">● STARTING</span>':'<span style="color:#ff6070">● OFFLINE (reconnecting)</span>';
+ $('st2').innerHTML=`<div class="stat"><b>${m.online?'YES':'NO'}</b>Online</div>`;
+ $('mi2').src='/api/user/s2/menu-image?'+Date.now();$('mi2').style.visibility='visible';
+ $('s2Name').value=m.texts.botName||'';$('s2Prefix').value=m.texts.prefix||'';$('s2Menutype').value=m.texts.menutype||'';$('s2Mode').value=m.mode;
+ const L2=m.labels||{};$('sw2t').innerHTML=Object.keys(L2).map(k=>`<div class="sw"><div>${L2[k][0]}<small>${L2[k][1]}</small></div><label class="tg"><input type="checkbox" data-k2="${k}" ${m.toggles[k]?'checked':''}><span></span></label></div>`).join('');
+ logs2();t2=setInterval(async()=>{logs2();try{const x=await api('/api/user/s2/me');$('st2').innerHTML=`<div class="stat"><b>${x.online?'YES':'NO'}</b>Online</div>`;$('on2').innerHTML=x.online?'<span style="color:#7dffb0">● ONLINE</span>':x.running?'<span style="color:#ffb347">● STARTING</span>':'<span style="color:#ff6070">● OFFLINE (reconnecting)</span>'}catch{}},5000)}
+async function logs2(){try{const d=await api('/api/user/s2/logs');$('ev2').innerHTML=d.events.filter(e=>e.status!=='start').reverse().map(e=>`<div class="${e.status==='error'?'e':e.status==='ok'?'o':'w'}">${new Date(e.t).toLocaleTimeString()} ${e.type}${e.cmd?' .'+e.cmd:''} → ${e.status}${e.error?' | '+e.error:''}</div>`).join('')||'No activity yet'}catch{}}
+$('sv2').onclick=async()=>{const toggles={};document.querySelectorAll('[data-k2]').forEach(i=>toggles[i.dataset.k2]=i.checked);const texts={botName:$('s2Name').value,prefix:$('s2Prefix').value,menutype:$('s2Menutype').value};
+ try{const r=await api('/api/user/s2/settings','POST',{toggles,texts,mode:$('s2Mode').value});msg('sm2',r.warning||'Saved ✅ — active on your Server 2 bot now',r.warning?'err':'ok')}catch(e){msg('sm2',e.message,'err')}};
+$('mf2').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=await api('/api/user/s2/menu-image','POST',{base64:r.result});$('mi2').src='/api/user/s2/menu-image?'+Date.now();$('mi2').style.visibility='visible';msg('sm2',d.warning||'Bot and menu picture updated ✅',d.warning?'err':'ok')}catch(x){msg('sm2',x.message,'err')}};r.readAsDataURL(f)};
+$('mr2').onclick=async()=>{try{const d=await api('/api/user/s2/menu-image','DELETE');$('mi2').src='/api/user/s2/menu-image?'+Date.now();msg('sm2',d.warning||'Bot picture reset ✅',d.warning?'err':'ok')}catch(e){msg('sm2',e.message,'err')}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+servers();
+</script></body></html>

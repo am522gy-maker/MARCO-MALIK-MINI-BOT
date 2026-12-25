@@ -1,0 +1,15 @@
+node_modules/
+data/
+.env
+*.zip
+logs/
+*.log
+
+# login cookies — never commit
+cookies.txt
+cookies_instagram.txt
+cookies_youtube.txt
+# Telegram token file (standalone Server 2) — never commit
+telegram_token.txt
+server-two/telegram_token.txt
+server-two/bot2/telegram_token.txt

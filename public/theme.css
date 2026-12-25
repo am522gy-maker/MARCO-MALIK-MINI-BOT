@@ -1,0 +1,33 @@
+:root{--red:#ff1a2e;--red2:#b00014;--dark:#07000a;--card:rgba(20,2,6,.72);--line:rgba(255,40,60,.35);--txt:#f4eef0;--mut:#b99aa0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--dark);color:var(--txt);font-family:'Segoe UI',system-ui,Roboto,sans-serif;min-height:100%}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,transparent 35%,rgba(0,0,0,.75)),linear-gradient(180deg,rgba(120,0,10,.18),transparent 30%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.65}}
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:18px 14px 80px}
+h1,h2,h3{font-family:Impact,'Arial Black',sans-serif;letter-spacing:1px;margin:0}
+.glow{text-shadow:0 0 12px var(--red),0 0 30px var(--red2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(255,0,30,.18),inset 0 0 40px rgba(120,0,10,.2);margin:16px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;color:#fff;font-weight:800;letter-spacing:.5px;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,#ff1a2e,#8a0010);box-shadow:0 0 18px rgba(255,26,46,.55);text-decoration:none;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,26,46,.9)}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;border-radius:11px;padding:13px;font-size:15px;outline:0;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 12px rgba(255,26,46,.6)}
+label{display:block;color:var(--mut);font-size:13px;margin:12px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--mut);font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#ff1a2e,#8a0010);color:#fff;box-shadow:0 0 16px rgba(255,26,46,.6)}
+.code{font-family:Consolas,monospace;font-size:34px;letter-spacing:6px;text-align:center;color:#fff;padding:16px;border:2px dashed var(--red);border-radius:14px;margin:12px 0;text-shadow:0 0 14px var(--red);word-break:break-all}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}.msg.err{background:rgba(255,0,30,.18);border:1px solid var(--red)}.msg.ok{background:rgba(0,200,90,.15);border:1px solid #00c85a}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(255,40,60,.15)}
+.sw small{display:block;color:var(--mut)}
+.tg{position:relative;width:52px;height:28px;flex:none}.tg input{opacity:0;width:0;height:0}
+.tg span{position:absolute;inset:0;background:#2a0a10;border:1px solid var(--line);border-radius:30px;transition:.25s;cursor:pointer}
+.tg span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#888;transition:.25s}
+.tg input:checked+span{background:#a00014;box-shadow:0 0 14px var(--red)}.tg input:checked+span:before{transform:translateX(24px);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{text-align:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.4)}.stat b{display:block;font-size:26px;color:var(--red);text-shadow:0 0 10px var(--red2)}
+.log{font:12px/1.5 Consolas,monospace;background:#000b;border:1px solid var(--line);border-radius:12px;padding:10px;height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.log .e{color:#ff6070}.log .w{color:#ffc15a}.log .o{color:#7dffb0}
+@media(max-width:560px){.code{font-size:26px;letter-spacing:3px}}

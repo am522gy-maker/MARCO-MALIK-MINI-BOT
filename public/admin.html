@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — 3X LEGENDS × MARCO MALIK</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#b00014">
+<link rel="stylesheet" href="/theme.css"><style>
+textarea.ed{height:380px;font:13px/1.45 Consolas,monospace;white-space:pre;tab-size:2}
+.fl{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:#0008}.fl div{padding:7px 9px;border-radius:8px;cursor:pointer;font-size:13px;word-break:break-all}.fl div:hover{background:rgba(255,26,46,.2)}.fl .d{color:#ffb0b8;font-weight:700}
+.pwrow{display:flex;gap:8px;align-items:stretch}.pwrow input{flex:1;min-width:0}.pwrow button{min-width:54px;padding:0 12px}
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sbtn{display:flex;flex-direction:column;gap:6px;align-items:center;padding:20px 10px;border-radius:16px;border:2px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font:inherit;cursor:pointer;transition:.2s}
+.sbtn b{font-size:18px;letter-spacing:1px}.sbtn span{font-size:12px;color:var(--mut);text-align:center;line-height:1.5}.sbtn:active{transform:scale(.97)}
+.sbtn[data-s="1"]{border-color:#4fc3ff}.sbtn[data-s="2"]{border-color:#b45cff}
+.sbtn .s1{color:#4fc3ff}.sbtn .s2{color:#b45cff}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mut);font-weight:600}
+.tbl .a{display:flex;gap:6px;flex-wrap:wrap}.tbl .a button{padding:5px 9px;font-size:12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.on{color:#7dffb0}.off2{color:#ff6070}.blk{color:#ffb347}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<canvas id="fx"></canvas><div class="vig"></div><div class="wrap">
+<h1 class="glow" style="text-align:center;margin:10px 0">👑 ADMIN PANEL</h1>
+<div id="login" class="card"><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><div class="pwrow"><input id="pw" type="password" autocomplete="current-password"><button class="btn ghost" type="button" id="togglePw" aria-label="Show password">👁️</button><button class="btn ghost" type="button" id="clearPw" aria-label="Clear password">✕</button></div><div style="margin-top:14px"><button class="btn" style="width:100%" id="lg">LOGIN</button></div><div id="lm"></div></div>
+
+<!-- ===== SERVER CHOOSER ===== -->
+<div id="pick" hidden>
+ <div class="card"><h3 style="margin-top:0">🖥️ Choose a server to manage</h3><p style="color:var(--mut);margin:0;font-size:13px">One admin login for both servers. Server 1 = 3X LEGENDS MINI BOT · Server 2 = MARCO MALIK MINI BOT.</p>
+  <div class="srv"><button class="sbtn" data-s="1"><b class="s1">🔷 SERVER 1</b><span id="o1">…</span></button><button class="sbtn" data-s="2"><b class="s2">🟣 SERVER 2</b><span id="o2">…</span></button></div>
+  <div class="grid" id="ov0" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="lo0">🚪 Logout</button></div></div>
+ <div class="card"><div class="top"><h3 style="margin:0">✈️ TELEGRAM PAIRING BOT (Server 1 + Server 2)</h3><span id="tgState" style="font-size:12px"></span></div>
+  <p style="color:var(--mut);font-size:13px;margin:6px 0 12px">One Telegram bot pairs both servers. In Telegram: <b>/start</b> → choose Server 1 or Server 2 → send the WhatsApp number. Only the owner ID can use it. Get your ID with <b>/id</b>.</p>
+  <label>Bot token (from @BotFather)</label><input id="tgTok" placeholder="123456789:AA... (leave blank to keep saved one)">
+  <label>Owner Telegram ID</label><input id="tgOwn" inputmode="numeric" placeholder="e.g. 6123456789">
+  <div class="row" style="margin-top:10px"><button class="btn" id="tgSave">💾 SAVE + START TELEGRAM</button></div><div id="tgm"></div></div>
+</div>
+
+<!-- ===== SERVER 1 ===== -->
+<div id="app" hidden>
+ <div class="card"><div class="top"><h3 style="margin:0" class="s1">🔷 SERVER 1 — 3X LEGENDS</h3><div class="row"><button class="btn ghost sm" id="bk1">🔁 Servers</button></div></div></div>
+ <div class="grid" id="ov"></div>
+ <div class="card"><h3>🔄 Apply changes</h3><p style="color:var(--mut);font-size:13px;margin:6px 0 12px"><b>Reload</b> = loads all edited/new commands for everyone instantly, nobody goes offline (new commands are added to the menu automatically). <b>Restart</b> = full restart of the whole service (both servers); sessions reconnect on their own.</p>
+ <div class="row"><button class="btn" id="rl">⚡ RELOAD COMMANDS</button><button class="btn ghost" id="rs">♻️ RESTART SERVER</button></div><div id="am"></div></div>
+ <div class="card"><h3>📢 WhatsApp channel &amp; group setup</h3><p style="color:var(--mut);font-size:13px;margin:6px 0 12px">The channel shown in the menu and welcome message, the channels every connected number follows, and the groups they join.</p>
+  <label>Official channel link</label><input id="chUrl" placeholder="https://whatsapp.com/channel/...">
+  <label>Auto-follow channels (links or codes, one per line)</label><textarea id="chFollow" rows="3" style="width:100%"></textarea>
+  <label>Auto-join groups (invite links, one per line)</label><textarea id="chGroups" rows="3" style="width:100%"></textarea>
+  <p id="chJid" style="color:var(--mut);font-size:12px"></p>
+  <div class="row"><button class="btn" id="chSave">💾 SAVE CHANNEL SETUP</button><button class="btn ghost" id="chApply">📲 Follow / join now (all numbers)</button></div><div id="chm"></div></div>
+ <div class="card"><h3>📁 Server 1 files — edit / upload / delete</h3>
+  <div class="row" style="margin:10px 0"><input id="q" placeholder="Search file..."><button class="btn sm" id="nf">➕ New file</button><label class="btn sm" style="margin:0">📤 Upload from gallery/files<input type="file" id="up" hidden multiple></label></div>
+  <div class="fl" id="fl"></div>
+  <label id="cur">Select a file</label><textarea class="ed" id="ed" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="sv">💾 SAVE</button><button class="btn ghost" id="sa">💾 SAVE + RELOAD</button><button class="btn ghost" id="dl">🗑️ Delete</button></div><div id="fm"></div></div>
+ <div class="card"><h3>🔴 LIVE RECORDING (all users)</h3><div class="row" style="margin:8px 0"><label style="margin:0"><input type="checkbox" id="iss" style="width:auto"> only errors / unknown commands</label><button class="btn sm" id="clr">Clear view</button></div><div class="log" id="ev"></div><h3 style="margin-top:14px">Server console</h3><div class="log" id="ln"></div></div>
+</div>
+
+<!-- ===== SERVER 2 ===== -->
+<div id="app2" hidden>
+ <div class="card"><div class="top"><h3 style="margin:0" class="s2">🟣 SERVER 2 — MARCO MALIK MINI BOT</h3><div class="row"><button class="btn ghost sm" id="bk2">🔁 Servers</button></div></div>
+  <p style="color:var(--mut);font-size:13px;margin:8px 0 0">Every Server 2 number runs in its own process. Settings and login code are shared with Server 1.</p></div>
+ <div class="grid" id="ov2"></div>
+ <div class="card"><h3>🔄 Apply changes</h3><p style="color:var(--mut);font-size:13px;margin:6px 0 12px"><b>Reload</b> = every running Server 2 bot reloads its commands, nobody goes offline. <b>Restart all</b> = restarts each Server 2 bot process; WhatsApp sessions reconnect automatically.</p>
+  <div class="row"><button class="btn" id="rl2">⚡ RELOAD SERVER 2</button><button class="btn ghost" id="rs2">♻️ RESTART ALL</button></div><div id="am2"></div></div>
+ <div class="card"><div class="top"><h3 style="margin:0">📱 Server 2 numbers</h3><button class="btn ghost sm" id="rf2">⟳ Refresh</button></div><div style="overflow:auto;margin-top:10px"><table class="tbl"><thead><tr><th>Number</th><th>State</th><th>Linked</th><th>Actions</th></tr></thead><tbody id="ss2"></tbody></table></div></div>
+ <div class="card"><h3>📁 Server 2 files (<code>server-two/</code> + <code>dual/</code>)</h3>
+  <div class="row" style="margin:10px 0"><input id="q2" placeholder="Search file..."><button class="btn sm" id="nf2">➕ New file</button><label class="btn sm" style="margin:0">📤 Upload<input type="file" id="up2" hidden multiple></label></div>
+  <div class="fl" id="fl2"></div>
+  <label id="cur2">Select a file</label><textarea class="ed" id="ed2" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="sv2">💾 SAVE</button><button class="btn ghost" id="sa2">💾 SAVE + RELOAD</button><button class="btn ghost" id="dl2">🗑️ Delete</button></div><div id="fm2"></div></div>
+ <div class="card"><h3>🔴 Server 2 live activity</h3><div class="log" id="ev2"></div><h3 style="margin-top:14px">Server 2 console</h3><div class="log" id="ln2"></div></div>
+</div>
+</div><script src="/fx.js"></script><script src="/theme.js"></script>
+<script>
+const $=i=>document.getElementById(i),api=async(u,m='GET',b)=>{const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||r.statusText);e.d=d;throw e}return d};
+const msg=(id,t,c='ok')=>$(id).innerHTML=`<div class="msg ${c}">${String(t).replace(/</g,'&lt;')}</div>`;
+const esc=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const up=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m'};
+let cur=null,all=[],es=null,t1=null,t2=null,tPick=null,tOv2=null,tLog2=null;
+$('togglePw').onclick=()=>{const visible=$('pw').type==='text';$('pw').type=visible?'password':'text';$('togglePw').textContent=visible?'👁️':'🙈';$('pw').focus()};
+$('clearPw').onclick=()=>{$('pw').value='';$('pw').focus();msg('lm','Password field cleared','ok')};
+$('lg').onclick=async()=>{try{await api('/api/admin/login','POST',{email:$('em').value,password:$('pw').value});picker()}catch(e){msg('lm',e.message,'err');$('pw').focus();$('pw').select()}};
+$('pw').onkeydown=e=>e.key==='Enter'&&$('lg').click();
+/* ===== chooser ===== */
+async function picker(){clearInterval(t1);clearInterval(t2);clearInterval(tPick);clearInterval(tOv2);clearInterval(tLog2);if(es){es.close();es=null}
+ $('login').hidden=true;$('app').hidden=true;$('app2').hidden=true;$('pick').hidden=false;pickLoad();tPick=setInterval(pickLoad,8000);telegram()}
+async function pickLoad(){try{const s=await api('/api/admin/servers');
+ $('o1').innerHTML=`✅ ${s.server1.sessions.length} number(s) · ${s.server1.online} online<br>${s.server1.commands} commands`;
+ $('o2').innerHTML=`✅ ${s.server2.linked} number(s) linked · ${s.server2.online} online<br>${s.server2.running} process(es) running`;
+ $('ov0').innerHTML=`<div class="stat"><b>${s.ramMB}MB</b>RAM used</div><div class="stat"><b>${up(s.uptime)}</b>Uptime</div><div class="stat"><b>${s.telegram.configured?(s.telegram.running?'ON':'STOPPED'):'NOT SET'}</b>Telegram</div>`;
+ $('tgState').innerHTML=s.telegram.configured?`<span class="${s.telegram.running?'on':'off2'}">● ${s.telegram.running?'RUNNING '+(s.telegram.username?'@'+esc(s.telegram.username):''):'STOPPED — '+esc(s.telegram.lastError||'')}</span> · owner ${esc(s.telegram.ownerId||'not set')}`:'<span class="off2">● NOT CONFIGURED</span>'}catch(e){if(/401|login/i.test(e.message)){$('pick').hidden=true;$('login').hidden=false}msg('tgm',e.message,'err')}}
+async function telegram(){try{const t=await api('/api/admin/telegram');$('tgOwn').value=t.ownerId||'';if(t.configured&&!$('tgTok').value)$('tgTok').placeholder=(t.tokenHint||'saved')+'  (saved — leave blank to keep)';if(t.fromEnv&&!t.ownerFromEnv)$('tgm').innerHTML='<div class="msg ok">Token comes from the host variable TELEGRAM_BOT_TOKEN.</div>'}catch{}}
+$('tgSave').onclick=async()=>{const b={};if($('tgTok').value.trim())b.token=$('tgTok').value.trim();if($('tgOwn').value.trim())b.ownerId=$('tgOwn').value.trim();
+ if(!Object.keys(b).length)return msg('tgm','Enter the token and owner ID first','err');try{const t=await api('/api/admin/telegram','POST',b);$('tgTok').value='';msg('tgm','Saved ✅ '+(t.configured?'Telegram bot is starting…':'No token'));setTimeout(pickLoad,4000)}catch(e){msg('tgm',e.message,'err')}};
+$('lo0').onclick=async()=>{await api('/api/admin/logout','POST');location.reload()};
+document.querySelectorAll('#pick .sbtn').forEach(b=>b.onclick=()=>Number(b.dataset.s)===2?open2():open1());
+/* ===== SERVER 1 ===== */
+function open1(){clearInterval(tPick);$('pick').hidden=true;$('app2').hidden=true;$('app').hidden=false;overview();t1=setInterval(overview,8000);files();live();channel()}
+$('bk1').onclick=picker;
+async function overview(){try{const o=await api('/api/admin/overview');$('ov').innerHTML=`<div class="stat"><b>${o.sessions.length}</b>Sessions</div><div class="stat"><b>${o.sessions.filter(s=>s.online).length}</b>Online</div><div class="stat"><b>${o.commands}</b>Commands</div><div class="stat"><b>${o.stats.commands}</b>Cmds run</div><div class="stat"><b>${o.stats.errors}</b>Errors</div><div class="stat"><b>${o.ramMB}MB</b>RAM</div>`}catch{}}
+async function files(){all=(await api('/api/admin/files')).files;render()}
+function render(){const q=$('q').value.toLowerCase();$('fl').innerHTML=all.filter(f=>!q||f.path.toLowerCase().includes(q)).slice(0,500).map(f=>`<div class="${f.dir?'d':''}" data-p="${esc(f.path)}" data-d="${f.dir?1:0}">${f.dir?'📂':'📄'} ${esc(f.path)}</div>`).join('')}
+$('q').oninput=render;
+$('fl').onclick=async e=>{const d=e.target.closest('[data-p]');if(!d||d.dataset.d==='1')return;const p=d.dataset.p;
+ if(/\.(png|jpe?g|gif|webp|mp4|mp3|apk|zip|pdf)$/i.test(p))return msg('fm','Binary file: upload a new one with the same path to replace it, or delete it.','err');
+ try{const r=await api('/api/admin/file?path='+encodeURIComponent(p));cur=p;$('cur').textContent='✏️ '+p;$('ed').value=r.content}catch(x){msg('fm',x.message,'err')}};
+async function save(reload){if(!cur)return msg('fm','Select a file first','err');
+ try{let r;try{r=await api('/api/admin/file','POST',{path:cur,content:$('ed').value})}catch(e){if(e.d&&e.d.syntax&&confirm('Syntax error:\n'+e.message+'\n\nSave anyway?'))r=await api('/api/admin/file','POST',{path:cur,content:$('ed').value,force:true});else throw e}
+  msg('fm','Saved '+r.path+(r.needsRestart?' — this core file needs RESTART to apply':''));if(reload&&!r.needsRestart)await rl()}catch(e){msg('fm',e.message,'err')}}
+$('sv').onclick=()=>save(false);$('sa').onclick=()=>save(true);
+$('dl').onclick=async()=>{if(cur&&confirm('Delete '+cur+'?')){try{await api('/api/admin/file?path='+encodeURIComponent(cur),'DELETE');cur=null;$('ed').value='';$('cur').textContent='Select a file';files();msg('fm','Deleted')}catch(e){msg('fm',e.message,'err')}}};
+$('nf').onclick=()=>{const p=prompt('New file path, e.g. extra-commands/fun/hello.js',"extra-commands/fun/hello.js");if(!p)return;cur=p;$('cur').textContent='🆕 '+p;$('ed').value=p.endsWith('.js')?`module.exports = {\n  name: "hello",\n  aliases: [],\n  category: "fun",\n  async execute(sock, from, args, msg, extra) {\n    await sock.sendMessage(from, { text: "Hello from 3X LEGENDS!" }, { quoted: msg });\n  }\n};\n`:''};
+const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
+$('up').onchange=async e=>{for(const f of e.target.files){const dir=prompt('Save "'+f.name+'" in which folder?\n(commands, extra-commands/fun, assets, public ...)','extra-commands/fun');if(dir===null)continue;
+ try{const r=await api('/api/admin/file','POST',{path:(dir?dir.replace(/\/+$/,'')+'/':'')+f.name,base64:await b64(f)});msg('fm','Uploaded '+r.path+(r.syntaxWarning?' ⚠️ '+r.syntaxWarning:''))}catch(x){if(x.d&&x.d.syntax&&confirm('Syntax error in '+f.name+':\n'+x.message+'\nUpload anyway?')){await api('/api/admin/file','POST',{path:dir+'/'+f.name,base64:await b64(f),force:true});msg('fm','Uploaded (with warning)')}else msg('fm',x.message,'err')}}
+ e.target.value='';await files();await rl()};
+async function rl(){try{const r=await api('/api/admin/reload','POST');msg('am',`Reloaded: ${r.after} commands live. Everyone stays online.`)}catch(e){msg('am',e.message,'err')}}
+ $('rl').onclick=rl;$('rs').onclick=async()=>{if(confirm('Restart the whole server? Server 1 + Server 2 sessions reconnect automatically.')){try{await api('/api/admin/restart','POST')}catch{};msg('am','Restarting — waiting for Railway to bring the service back...');await recover()}};
+ async function recover(){for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,2000));try{const r=await fetch('/health',{cache:'no-store'});if(r.ok){location.reload();return}}catch{}}msg('am','The server did not return within 60 seconds. Check the Railway deployment log.','err')}
+async function channel(){try{const c=await api('/api/admin/channel');$('chUrl').value=c.channelUrl||'';$('chFollow').value=(c.autoFollowChannels||[]).join('\n');$('chGroups').value=(c.autoJoinGroups||[]).join('\n');$('chJid').textContent=c.newsletterJid?'Channel ID: '+c.newsletterJid:'Channel ID: found automatically after the next connection'}catch{}}
+$('chSave').onclick=async()=>{try{await api('/api/admin/channel','POST',{channelUrl:$('chUrl').value,autoFollowChannels:$('chFollow').value,autoJoinGroups:$('chGroups').value});await channel();msg('chm','Channel setup saved ✅')}catch(e){msg('chm',e.message,'err')}};
+$('chApply').onclick=async()=>{try{const r=await api('/api/admin/channel/apply','POST');msg('chm',r.started?`Started for ${r.started} connected number(s). Check the live log below.`:'No number is online right now.',r.started?'ok':'err')}catch(e){msg('chm',e.message,'err')}};
+const t=ts=>new Date(ts).toLocaleTimeString();
+const evLine=e=>`${t(e.t)} [${e.phone||'-'}] ${e.group?'GROUP':'PRIVATE'} ${e.type}${e.cmd?' .'+e.cmd:''}${e.from?' from '+e.from:''} → ${e.status==='start'?'RUNNING':String(e.status).toUpperCase()}${e.ms?' '+e.ms+'ms':''}${e.error?' | '+e.error:''}${e.stack?'\n   '+e.stack:''}`;
+function addEv(e){if($('iss').checked&&!(e.status==='error'||e.status==='unknown'))return;const d=document.createElement('div');d.className=e.status==='error'?'e':e.status==='ok'?'o':e.status==='start'?'r':'w';d.textContent=evLine(e);$('ev').appendChild(d);$('ev').scrollTop=1e9}
+function addLn(l){const d=document.createElement('div');d.className=l.level==='error'?'e':l.level==='warn'?'w':'';d.textContent=`${t(l.t)} ${l.text}`;$('ln').appendChild(d);if($('ln').children.length>600)$('ln').firstChild.remove();$('ln').scrollTop=1e9}
+ async function live(){try{const h=await api('/api/admin/logs');h.events.forEach(addEv);h.lines.slice(-150).forEach(addLn)}catch{}if(es)es.close();es=new EventSource('/api/admin/stream');es.addEventListener('event',m=>addEv(JSON.parse(m.data)));es.addEventListener('line',m=>addLn(JSON.parse(m.data)));es.onerror=()=>{if(es){es.close();es=null}setTimeout(()=>{if(!$('app').hidden)live()},5000)}}
+$('clr').onclick=()=>{$('ev').innerHTML='';$('ln').innerHTML=''};$('iss').onchange=()=>{$('ev').innerHTML='';live()};
+/* ===== SERVER 2 ===== */
+function open2(){clearInterval(tPick);$('pick').hidden=true;$('app').hidden=true;$('app2').hidden=false;ov2();files2();logs2();tOv2=setInterval(ov2,6000);tLog2=setInterval(logs2,4000)}
+$('bk2').onclick=picker;
+async function ov2(){try{const o=await api('/api/admin/s2/overview');const s=o.sessions;
+ $('ov2').innerHTML=`<div class="stat"><b>${s.filter(r=>r.linked).length}</b>Linked</div><div class="stat"><b>${s.filter(r=>r.online).length}</b>Online</div><div class="stat"><b>${o.running}</b>Processes</div><div class="stat"><b>${s.filter(r=>r.blocked).length}</b>Blocked</div><div class="stat"><b>${o.ramMB}MB</b>RAM</div><div class="stat"><b>${up(o.uptime)}</b>Uptime</div>`;
+ $('ss2').innerHTML=s.map(r=>`<tr><td><b>+${esc(r.number)}</b><br><small style="color:var(--mut)">${esc(r.source||'-')}</small></td><td>${r.blocked?'<span class="blk">⛔ BLOCKED</span>':r.online?'<span class="on">● ONLINE</span>':r.running?'<span class="blk">● STARTING</span>':r.linked?'<span class="off2">● OFFLINE</span>':'<span class="off2">○ NOT LINKED</span>'}</td><td>${r.linkedAt?new Date(r.linkedAt).toLocaleDateString():'-'}</td><td><div class="a">${r.linked?`<button data-do="restart" data-n="${r.number}">🔄</button>`:''}<button data-do="block" data-n="${r.number}" data-on="${r.blocked?0:1}">${r.blocked?'✅ Unblock':'⛔'}</button><button data-do="remove" data-n="${r.number}">🗑️</button>${!r.linked&&!r.running?`<button data-do="forget" data-n="${r.number}">🧹</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--mut)">No Server 2 numbers yet. Pair one from the home page → Server 2.</td></tr>'}catch{}}
+$('rf2').onclick=ov2;
+$('ss2').onclick=async e=>{const b=e.target.closest('button[data-do]');if(!b)return;const n=b.dataset.n,doIt=b.dataset.do;
+ if(doIt==='restart'){try{await api('/api/admin/s2/restart','POST',{phone:n});msg('am2','Restarting +'+n)}catch(x){msg('am2',x.message,'err')}}
+ if(doIt==='block'){try{await api('/api/admin/s2/block','POST',{phone:n,on:b.dataset.on==='1'});msg('am2',b.dataset.on==='1'?'Blocked +'+n:'Unblocked +'+n)}catch(x){msg('am2',x.message,'err')}}
+ if(doIt==='remove'&&confirm('Remove +'+n+' from Server 2? The WhatsApp link is logged out and the session deleted. They can pair again later.')){try{await api('/api/admin/s2/remove','POST',{phone:n});msg('am2','Removed +'+n)}catch(x){msg('am2',x.message,'err')}}
+ if(doIt==='forget'){try{await api('/api/admin/s2/forget','POST',{phone:n});msg('am2','Forgotten +'+n)}catch(x){msg('am2',x.message,'err')}}
+ ov2()};
+$('rl2').onclick=async()=>{try{const r=await api('/api/admin/s2/reload','POST');msg('am2',`Server 2 reloaded — ${r.notified} running bot(s) reloaded their commands.`)}catch(e){msg('am2',e.message,'err')}};
+$('rs2').onclick=async()=>{if(!confirm('Restart all Server 2 bots?'))return;try{const r=await api('/api/admin/s2/restart','POST');msg('am2',`Restarting ${r.notified} bot(s)…`)}catch(e){msg('am2',e.message,'err')}};
+let all2=[],cur2=null;
+async function files2(){all2=(await api('/api/admin/s2/files')).files;render2()}
+function render2(){const q=$('q2').value.toLowerCase();$('fl2').innerHTML=all2.filter(f=>!q||f.path.toLowerCase().includes(q)).slice(0,600).map(f=>`<div class="${f.dir?'d':''}" data-p="${esc(f.path)}" data-d="${f.dir?1:0}">${f.dir?'📂':'📄'} ${esc(f.path)}</div>`).join('')}
+$('q2').oninput=render2;
+$('fl2').onclick=async e=>{const d=e.target.closest('[data-p]');if(!d||d.dataset.d==='1')return;const p=d.dataset.p;
+ if(/\.(png|jpe?g|gif|webp|mp4|mp3|apk|zip|pdf|ttf|woff2?)$/i.test(p))return msg('fm2','Binary file: upload a new one with the same path to replace it, or delete it.','err');
+ try{const r=await api('/api/admin/s2/file?path='+encodeURIComponent(p));cur2=p;$('cur2').textContent='✏️ '+p;$('ed2').value=r.content}catch(x){msg('fm2',x.message,'err')}};
+$('sv2').onclick=()=>save2(false);$('sa2').onclick=()=>save2(true);
+async function save2(reload){if(!cur2)return msg('fm2','Select a file first','err');
+ try{let r;try{r=await api('/api/admin/s2/file','POST',{path:cur2,content:$('ed2').value})}catch(e){if(e.d&&e.d.syntax&&confirm('Syntax error:\n'+e.message+'\n\nSave anyway?'))r=await api('/api/admin/s2/file','POST',{path:cur2,content:$('ed2').value,force:true});else throw e}
+  msg('fm2','Saved '+r.path+(r.needsRestart?' — this core file needs RESTART ALL':''));if(reload&&!r.needsRestart)$('rl2').click()}catch(e){msg('fm2',e.message,'err')}}
+$('dl2').onclick=async()=>{if(cur2&&confirm('Delete '+cur2+'?')){try{await api('/api/admin/s2/file?path='+encodeURIComponent(cur2),'DELETE');cur2=null;$('ed2').value='';$('cur2').textContent='Select a file';files2();msg('fm2','Deleted')}catch(e){msg('fm2',e.message,'err')}}};
+$('nf2').onclick=()=>{const p=prompt('New Server 2 file path, e.g. server-two/commands/hello.js',"server-two/commands/hello.js");if(!p)return;cur2=p;$('cur2').textContent='🆕 '+p;$('ed2').value=p.endsWith('.js')?`module.exports = {\n  name: "hello",\n  aliases: ["hi"],\n  category: "fun",\n  description: "Say hello",\n  async execute(sock, msg, args, commands, extra) {\n    await sock.sendMessage(extra.from, { text: "Hello from MARCO MALIK MINI BOT!" }, { quoted: msg });\n  }\n};\n`:''};
+$('up2').onchange=async e=>{for(const f of e.target.files){const dir=prompt('Save "'+f.name+'" in which folder?','server-two/commands');if(dir===null)continue;
+ try{const r=await api('/api/admin/s2/file','POST',{path:(dir?dir.replace(/\/+$/,'')+'/':'')+f.name,base64:await b64(f)});msg('fm2','Uploaded '+r.path)}catch(x){if(x.d&&x.d.syntax&&confirm('Syntax error in '+f.name+':\n'+x.message+'\nUpload anyway?')){await api('/api/admin/s2/file','POST',{path:dir+'/'+f.name,base64:await b64(f),force:true});msg('fm2','Uploaded (with warning)')}else msg('fm2',x.message,'err')}}
+ e.target.value='';await files2();$('rl2').click()};
+async function logs2(){try{const d=await api('/api/admin/s2/logs');
+ $('ev2').innerHTML=d.events.filter(e=>e.status!=='start').reverse().map(e=>`<div class="${e.status==='error'?'e':e.status==='ok'?'o':'w'}">${esc(evLine(e))}</div>`).join('')||'No Server 2 activity yet';
+ $('ln2').innerHTML=d.lines.slice(-200).map(l=>`<div class="${l.level==='error'?'e':l.level==='warn'?'w':''}">${t(l.t)} ${esc(l.text)}</div>`).join('');$('ln2').scrollTop=1e9}catch{}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');picker();
+</script></body></html>

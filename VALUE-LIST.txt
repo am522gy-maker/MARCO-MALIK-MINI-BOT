@@ -1,0 +1,130 @@
+3X LEGENDS MINI BOT - COMPLETE VALUE LIST (COPY / PASTE)
+=========================================================
+One board, one shared variable set. Server 1, Server 2 and Bot 2 all
+read the SAME values below. Set each value once and both servers work.
+
+HOW TO USE (3 easy steps)
+-------------------------
+1. Open Railway -> your service -> Variables -> Raw Editor.
+2. Delete everything there, paste BLOCK 1 or BLOCK 2 below, then save.
+3. Change only the lines marked CHANGE THIS (your email, your strong
+   password, your real Railway domain, your Telegram token).
+
+Never set PORT yourself. Railway gives PORT automatically.
+Never paste real secrets in GitHub. Secrets live only in Railway.
+
+=========================================================
+BLOCK 1 - SERVER ONE (paste in Server One service)
+Root Directory: repository root. Volume mount: /app/data
+=========================================================
+SESSION_ID=
+ADMIN_EMAIL=CHANGE_THIS-your-gmail-address@example.com
+ADMIN_PASSWORD=CHANGE_THIS-to-a-long-random-password
+DATA_DIR=/app/data
+PAIR_SITE_URL=https://CHANGE_THIS-your-server-one-domain.up.railway.app
+NODE_ENV=production
+BOT_NAME=3X LEGENDS MINI BOT
+OWNER_NAME=MARCO MALIK
+OWNER_NUMBER=923377857866
+BOT_MODE=PUBLIC
+PREFIX=.
+TIMEZONE=Asia/Karachi
+SESSION_NAME=3X-LEGENDS-MINI-BOT
+PANEL_SECRET=CHANGE_THIS-to-another-long-random-secret
+OWNER_DISPLAY_NAME=Marco Malik
+MENU_PAD=1400
+MAX_WARNINGS=3
+GITHUB_USER=marco-malik-tech-TEAM
+GITHUB_REPO=3X-Legend-WA-Bot
+GITHUB_REPO_PUBLIC=false
+CHANNEL_URL=https://whatsapp.com/channel/0029VbE1PSOGzzKS8DCvLM32
+AUTO_FOLLOW_CHANNELS=0029VbE1PSOGzzKS8DCvLM32
+AUTO_JOIN_GROUPS=
+AI_BOT_ID=
+AI_API_URL=
+AI_API_KEY=
+GROQ_API_KEY=
+GEMINI_API_KEY=
+BANCHECK_API_KEY=
+OPENWEATHER_API_KEY=
+IMGBB_API_KEY=
+YT_API_AUDIO=
+YT_API_VIDEO=
+YT_COOKIES=
+TELEGRAM_BOT_TOKEN=CHANGE_THIS-paste-your-botfather-token-here
+TELEGRAM_OWNER_ID=CHANGE_THIS-paste-your-numeric-telegram-id
+TELEGRAM_ENABLED=1
+MAX_VIDEO_MB=2000
+MAX_UPLOAD_MB=2000
+VIDEO_MAX_HEIGHT=720
+YOUTUBE_UPLOAD_ENABLED=false
+SESSIONS_DIR=/app/data/server-two/sessions
+
+=========================================================
+BLOCK 2 - SERVER TWO (paste in Server Two service)
+Root Directory: server-two. Volume mount: /data
+Use the SAME shared values as Block 1 (same email, password,
+prefix, owner number, 2000 MB limits, same API keys).
+=========================================================
+WEBSITE_URL=https://CHANGE_THIS-your-server-two-domain.up.railway.app/pair
+PAIR_SITE_URL=https://CHANGE_THIS-your-server-two-domain.up.railway.app/pair
+DATA_DIR=/data
+SESSIONS_DIR=/data/sessions
+MAX_SESSIONS=0
+OWNER_NUMBER=923377857866
+OWNER_NAME=MARCO MALIK
+BOT_NAME=3X LEGENDS MINI BOT
+PREFIX=.
+TIMEZONE=Asia/Karachi
+ADMIN_EMAIL=CHANGE_THIS-your-gmail-address@example.com
+ADMIN_PASSWORD=CHANGE_THIS-to-a-long-random-password
+MAX_UPLOAD_MB=2000
+MAX_VIDEO_MB=2000
+GEMINI_API_KEY=
+IMGBB_API_KEY=
+LOG_LEVEL=info
+YT_COOKIES_FILE=
+YT_DLP_PROXY=
+FFMPEG_PATH=
+OCR_API_KEY=
+OCR_LANG=eng
+
+=========================================================
+WHAT EACH VALUE MEANS (quick table)
+=========================================================
+Variable             Value you paste              Server
+-------------------- ------------------------------ ---------
+ADMIN_EMAIL          your Gmail                   Both (same)
+ADMIN_PASSWORD       your strong password         Both (same)
+PANEL_SECRET         long random secret           Server 1
+DATA_DIR             /app/data  |  /data          Each own Volume
+PAIR_SITE_URL        your real Railway domain     Each own domain
+SESSIONS_DIR         see blocks above             Server 2 sessions
+OWNER_NUMBER         923377857866 (digits only)   Both (same)
+BOT_NAME             3X LEGENDS MINI BOT          Both (same)
+PREFIX               .                            Both (same)
+TIMEZONE             Asia/Karachi                 Both (same)
+MAX_UPLOAD_MB        2000                         Both (same)
+MAX_VIDEO_MB         2000                         Both (same)
+GEMINI_API_KEY       your Gemini key or blank     Both (same)
+IMGBB_API_KEY        your ImgBB key or blank      Both (same)
+TELEGRAM_BOT_TOKEN   your BotFather token         Server 1 ONLY
+TELEGRAM_OWNER_ID    your numeric Telegram id     Server 1 ONLY
+TELEGRAM_ENABLED     1 = on, 0 = fully off        Server 1 ONLY
+
+=========================================================
+IMPORTANT NOTES
+=========================================================
+1. Telegram token goes ONLY in Server One. Never put the same
+   token in Server Two, or Telegram will show a 409 error.
+2. Old Server 2 names still work if already saved somewhere:
+   BOT_PREFIX = PREFIX, GEMINI_KEY = GEMINI_API_KEY,
+   IMGBB_KEY = IMGBB_API_KEY, S2_SESSIONS_DIR = SESSIONS_DIR.
+   You do not need them. The blocks above already use the
+   one shared set, so do not add the old names again.
+3. Leave SESSION_ID and the empty API keys blank if you do
+   not use them. Blank is safe. Pairing creates sessions.
+4. After pasting: deploy, open /health (Server One) and
+   /healthz (Server Two), then test Pair One and Pair Two.
+5. In Telegram send /start. You will see PAIR 1 and PAIR 2
+   buttons. Only your owner id can use the Telegram bot.

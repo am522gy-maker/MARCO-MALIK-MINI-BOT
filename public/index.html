@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3X LEGENDS × MARCO MALIK — WhatsApp Bots</title>
+<meta name="theme-color" content="#b00014"><link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/theme.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+.hero{text-align:center;position:relative;margin-top:4px}
+.hero img{width:100%;max-width:520px;border-radius:22px;border:2px solid var(--red);box-shadow:0 0 40px rgba(255,26,46,.7),0 0 120px rgba(160,0,20,.5);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px);box-shadow:0 0 60px rgba(255,26,46,1),0 0 160px rgba(160,0,20,.7)}}
+.title{font-size:clamp(34px,9vw,64px);margin:18px 0 4px;color:#fff}.title b{color:var(--red)}
+.tag{color:var(--mut);letter-spacing:5px;font-size:12px}
+.owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.own{display:block;text-decoration:none;color:#fff;text-align:center;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.45);transition:.2s}
+.own:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(255,26,46,.7)}.own b{display:block;font-size:17px;letter-spacing:1px}.own span{color:#7dffb0;font-size:13px}
+#qrbox{display:flex;justify-content:center;padding:14px;background:#fff;border-radius:14px;width:fit-content;margin:12px auto}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.feat div{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.4);font-size:14px}
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sbtn{display:flex;flex-direction:column;gap:6px;align-items:center;padding:18px 10px;border-radius:16px;border:2px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font:inherit;cursor:pointer;transition:.2s}
+.sbtn b{font-size:17px;letter-spacing:1px}.sbtn span{font-size:12px;color:var(--mut);text-align:center}
+.sbtn:active{transform:scale(.97)}
+.sbtn.on[data-s="1"]{border-color:#4fc3ff;box-shadow:0 0 22px rgba(79,195,255,.7);background:rgba(20,80,140,.35)}
+.sbtn.on[data-s="2"]{border-color:#b45cff;box-shadow:0 0 22px rgba(180,92,255,.7);background:rgba(80,20,130,.35)}
+.sbtn .badge{font-style:normal;font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid currentColor;color:#9aa}
+#srvNow{text-align:center;font-weight:700;margin:14px 0 0}
+.srvTop{display:flex;justify-content:center;margin-top:12px}
+#srvToggle{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;border:2px solid var(--line);background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer}
+#srvToggle .bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+#srvToggle .bars i{width:3px;background:#3ddc84;border-radius:1px}
+#srvToggle .bars i:nth-child(1){height:5px}#srvToggle .bars i:nth-child(2){height:9px}#srvToggle .bars i:nth-child(3){height:14px}
+#srvToggle.need{border-color:#ff5c7a;box-shadow:0 0 16px rgba(255,92,122,.7)}
+#pairBtn:disabled,#qrBtn.off{opacity:.45}
+.live{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)}
+.live i{font-style:normal}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#666;margin-right:5px}
+.dot.g{background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+</style></head><body>
+<canvas id="fx"></canvas><div class="vig"></div>
+<div class="wrap">
+ <div class="hero"><img src="/hero.jpg" alt="3X LEGENDS MINI BOT">
+  <h1 class="title glow">3X <b>LEGENDS</b> MINI BOT</h1>
+  <div class="tag">2 SERVERS ✦ 1 WEBSITE ✦ LEGENDARY</div>
+  <div class="row" style="margin-top:16px;justify-content:center">
+   <button class="btn" id="installBtn">📲 INSTALL APP</button>
+   <a class="btn ghost" href="/settings">⚙️ SETTINGS</a>
+   <a class="btn ghost" href="https://whatsapp.com/channel/0029VbE1PSOGzzKS8DCvLM32" target="_blank">📢 JOIN CHANNEL</a>
+  </div>
+ </div>
+
+ <div class="card"><h2 class="glow">🔗 CONNECT YOUR WHATSAPP</h2>
+  <p style="color:var(--mut);margin:4px 0 0;text-align:center">Step 1 — tap SERVER and choose Server 1 or Server 2. No code is made until a server is chosen.</p>
+  <div class="srvTop"><button id="srvToggle" type="button" aria-expanded="false" aria-controls="srvSel"><span class="bars"><i></i><i></i><i></i></span><span id="srvToggleText">SERVER</span> ▾</button></div>
+  <div class="srv" id="srvSel" hidden>
+   <button class="sbtn" data-s="1"><b>🔷 SERVER 1</b><span>3X LEGENDS MINI BOT</span><em class="badge" id="b1">●</em></button>
+   <button class="sbtn" data-s="2"><b>🟣 SERVER 2</b><span>MARCO MALIK MINI BOT</span><em class="badge" id="b2">●</em></button>
+  </div>
+  <p id="srvNow">⬆️ Tap SERVER and select Server 1 or Server 2</p>
+  <div class="live" id="live"><i><span class="dot" id="d1"></span><span id="t1">Server 1: …</span></i><i><span class="dot" id="d2"></span><span id="t2">Server 2: …</span></i></div>
+
+  <div class="tabs" style="margin-top:14px"><button class="on" data-t="pair">🔑 Pairing Code (Free)</button><button data-t="qr">📷 QR Code</button><button data-t="login">🔐 Login</button></div>
+  <div id="t-pair"><label>WhatsApp number with country code</label><input id="phone" inputmode="numeric" placeholder="923001234567">
+   <div style="margin-top:12px"><button class="btn" id="pairBtn" style="width:100%">GET PAIRING CODE</button></div><div id="pairOut"></div>
+   <p style="color:var(--mut);font-size:13px">WhatsApp → Linked Devices → Link with phone number → enter the code.</p></div>
+  <div id="t-qr" hidden><div id="qrbox" hidden></div><div id="qrMsg"></div><button class="btn" id="qrBtn" style="width:100%">GENERATE QR CODE</button>
+   <p style="color:var(--mut);font-size:13px">WhatsApp → Linked Devices → Link a device → scan.</p></div>
+  <div id="t-login" hidden><p>After connecting, the bot sends <b>your personal login code</b> in WhatsApp. The <b>same code works for Server 1 and Server 2</b>. Open Settings and choose your server there.</p><a class="btn" href="/settings" style="width:100%">OPEN MY SETTINGS</a></div>
+ </div>
+
+ <div class="card"><h2 class="glow">⚡ WHAT YOU GET</h2><div class="feat" style="margin-top:12px">
+  <div>🛡️ Anti-Link / Anti-Bad-Word</div><div>📵 Anti-Call</div><div>🗑️ Anti-Delete</div><div>👀 Auto Status View &amp; React</div>
+  <div>🎨 Chat &amp; group theme changer (200+ themes)</div><div>🖼️ Wallpaper / background changer</div>
+  <div>🎨 Your own bot name &amp; menu picture</div><div>🧠 AI, Downloaders, Stickers, Games</div><div>👥 Full Group Management</div><div>♾️ Always-online sessions</div></div></div>
+
+ <div class="card"><h2 class="glow">👑 THE LEGENDS</h2><div class="owners" style="margin-top:12px">
+  <a class="own" href="https://wa.me/923377857866" target="_blank"><b>MARCO MALIK</b><span>💬 +92 337 7857866</span></a>
+  <a class="own" href="https://wa.me/923136302967" target="_blank"><b>MALIK ZIA</b><span>💬 +92 313 6302967</span></a>
+  <a class="own" href="https://wa.me/923497083071" target="_blank"><b>WAQAR WRITES</b><span>💬 +92 349 7083071</span></a>
+  <a class="own" href="https://wa.me/923236374620" target="_blank"><b>MASTER YOUSIF</b><span>💬 +92 323 6374620</span></a></div>
+  <div style="text-align:center;margin-top:14px"><a class="btn" href="https://whatsapp.com/channel/0029VbE1PSOGzzKS8DCvLM32" target="_blank">📢 FOLLOW OUR WHATSAPP CHANNEL</a></div>
+  <p style="text-align:center;color:var(--mut);margin-top:16px"><i>Don't follow the legends. Become ONE.</i></p></div>
+</div>
+<script src="/fx.js"></script><script src="/theme.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const NAME={1:'SERVER 1 · 3X LEGENDS',2:'SERVER 2 · MARCO MALIK'};
+let server=Number(localStorage.getItem('x3srv'))||0;
+const note=(el,t,c)=>el.innerHTML=`<div class="msg ${c}">${t}</div>`;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['pair','qr','login'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)});
+function pick(s){server=s;localStorage.setItem('x3srv',s);document.querySelectorAll('.sbtn').forEach(b=>b.classList.toggle('on',Number(b.dataset.s)===s));
+ $('srvNow').innerHTML=`✅ Selected: <span style="color:${s===1?'#4fc3ff':'#b45cff'}">${NAME[s]}</span> — the next code connects this server`;
+ $('pairOut').innerHTML='';$('qrMsg').innerHTML='';$('qrbox').hidden=true;clearInterval(poll)}
+function openServers(open){$('srvSel').hidden=!open;$('srvToggle').setAttribute('aria-expanded',String(open))}
+$('srvToggle').onclick=()=>{$('srvToggle').classList.remove('need');openServers($('srvSel').hidden)};
+document.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{pick(Number(b.dataset.s));$('srvToggleText').textContent='SERVER '+server;openServers(false)});
+if(server){pick(server);$('srvToggleText').textContent='SERVER '+server}
+function needServer(out){if(server)return false;openServers(true);$('srvToggle').classList.add('need');note(out,'⬆️ First tap SERVER and choose Server 1 or Server 2','err');return true}
+async function status(){try{const s=await(await fetch('/api/status',{cache:'no-store'})).json();
+ $('d1').classList.toggle('g',s.server1.online>0);$('t1').textContent=`Server 1: ${s.server1.count} connected, ${s.server1.online} online`;
+ $('d2').classList.toggle('g',s.server2.online>0);$('t2').textContent=`Server 2: ${s.server2.count} connected, ${s.server2.online} online`;
+ $('b1').textContent=s.server1.online?'● LIVE':'● IDLE';$('b2').textContent=s.server2.online?'● LIVE':'● IDLE'}catch{}}
+status();setInterval(status,15000);
+$('pairBtn').onclick=async()=>{if(needServer($('pairOut')))return;const phone=$('phone').value.replace(/\D/g,'');if(phone.length<10)return note($('pairOut'),'Enter full number with country code','err');
+ const b=$('pairBtn');b.disabled=true;b.textContent='⏳ Please wait...';$('pairOut').innerHTML='';
+ try{const r=await fetch(server===2?'/pair2':'/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');
+  $('pairOut').innerHTML=`<div style="text-align:center;margin-top:10px;font-weight:700">${NAME[server]}</div><div class="code" id="pairCode">${d.code}</div><button class="btn ghost" id="copyPairCode" type="button" style="width:100%;margin-top:10px">📋 COPY PAIRING CODE</button><div class="msg ok">Enter this code in WhatsApp. After linking you will receive a welcome message with your settings login code.</div>`;
+  $('copyPairCode').onclick=async()=>{const code=$('pairCode').textContent.trim();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(code)}else{const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(!document.execCommand('copy'))throw new Error('copy failed');ta.remove()}$('copyPairCode').textContent='✅ COPIED';setTimeout(()=>$('copyPairCode').textContent='📋 COPY PAIRING CODE',1800)}catch{const range=document.createRange();range.selectNodeContents($('pairCode'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('copyPairCode').textContent='✅ CODE SELECTED — COPY IT';}}}
+ catch(e){note($('pairOut'),String(e.message).replace(/</g,'&lt;'),'err')}b.disabled=false;b.textContent='GET PAIRING CODE'};
+let poll;
+$('qrBtn').onclick=async()=>{if(needServer($('qrMsg')))return;clearInterval(poll);const b=$('qrBtn');b.disabled=true;note($('qrMsg'),'⏳ Generating '+NAME[server]+' QR...','ok');
+ const base=server===2?'/pair2/qr':'/pair/qr';
+ try{const r=await fetch(base,{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Failed');draw(d.qr);note($('qrMsg'),'Scan now (refreshes automatically)','ok');
+  poll=setInterval(async()=>{try{const s=await(await fetch(base+'/'+d.id,{cache:'no-store'})).json();
+   if(s.state==='waiting'&&s.qr)draw(s.qr);
+   if(s.state==='scanned')note($('qrMsg'),'📲 Scanned, linking...','ok');
+   if(s.state==='connected'){clearInterval(poll);$('qrbox').hidden=true;note($('qrMsg'),'✅ Connected '+(s.phone||'')+' to '+NAME[server]+'! Check WhatsApp for your settings login code.','ok')}
+   if(s.state==='expired'||s.state==='failed'){clearInterval(poll);$('qrbox').hidden=true;note($('qrMsg'),'QR expired. Generate again.','err')}}catch{}},2000)}
+ catch(e){note($('qrMsg'),e.message,'err')}b.disabled=false};
+function draw(t){const bx=$('qrbox');bx.hidden=false;bx.innerHTML='';new QRCode(bx,{text:t,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+$('installBtn').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null}else alert('Chrome menu (⋮) → "Install app" / "Add to Home screen".\niPhone: Share → Add to Home Screen.')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+</script></body></html>
