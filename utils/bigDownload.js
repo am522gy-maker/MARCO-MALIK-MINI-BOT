@@ -34,6 +34,20 @@ const VIDEO_MAX_BYTES = DOWNLOAD_LIMITS.videoBytes;
 const INLINE_VIDEO_BYTES = 100 * 1024 * 1024;
 const INLINE_AUDIO_BYTES = 100 * 1024 * 1024;
 
+// Railway/Nixpacks deployments do not always expose a system `yt-dlp` binary.
+// Prefer an explicitly configured binary, then the bundled youtube-dl-exec
+// binary, and finally Python's module entry point.
+function ytDlpCommand() {
+    const candidates = [];
+    if (process.env.YT_DLP_PATH) candidates.push([process.env.YT_DLP_PATH, []]);
+    try {
+        const p = require("youtube-dl-exec").constants.YOUTUBE_DL_PATH;
+        if (p) candidates.push([p, []]);
+    } catch { /* optional dependency resolution */ }
+    candidates.push(["yt-dlp", []], ["python3", ["-m", "yt_dlp"]], ["python", ["-m", "yt_dlp"]]);
+    return candidates;
+}
+
 function tempDir() {
     const dir = path.join(os.tmpdir(), "3x-big");
     fs.mkdirSync(dir, { recursive: true });
@@ -151,24 +165,32 @@ async function streamToFile(link, options = {}) {
 
 function runYtDlp(args, timeoutMs = YTDLP_TIMEOUT_MS) {
     return new Promise((resolve, reject) => {
+        const candidates = ytDlpCommand();
+        let index = 0;
         let child;
-        try {
-            child = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"] });
-        } catch (e) {
-            return reject(e);
-        }
         let stdout = "";
         let stderr = "";
-        const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
-        child.stdout.on("data", d => { stdout += d; if (stdout.length > 4e6) stdout = stdout.slice(-2e6); });
-        child.stderr.on("data", d => { stderr += d; if (stderr.length > 2e5) stderr = stderr.slice(-1e5); });
-        child.on("error", err => { clearTimeout(timer); reject(err); });
-        child.on("close", code => {
-            clearTimeout(timer);
-            if (code === 0) return resolve(stdout);
-            const last = String(stderr).split("\n").map(s => s.trim()).filter(Boolean).pop();
-            reject(new Error(friendlyYtDlpError(last || `yt-dlp exited with code ${code}`)));
-        });
+        const start = () => {
+            const [bin, prefix] = candidates[index++];
+            stdout = ""; stderr = "";
+            try { child = spawn(bin, [...prefix, ...args], { stdio: ["ignore", "pipe", "pipe"] }); }
+            catch (e) { if (index < candidates.length) return start(); return reject(e); }
+            const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
+            child.stdout.on("data", d => { stdout += d; if (stdout.length > 4e6) stdout = stdout.slice(-2e6); });
+            child.stderr.on("data", d => { stderr += d; if (stderr.length > 2e5) stderr = stderr.slice(-1e5); });
+            child.on("error", err => {
+                clearTimeout(timer);
+                if ((err.code === "ENOENT" || /not found/i.test(err.message)) && index < candidates.length) return start();
+                reject(err);
+            });
+            child.on("close", code => {
+                clearTimeout(timer);
+                if (code === 0) return resolve(stdout);
+                const last = String(stderr).split("\n").map(s => s.trim()).filter(Boolean).pop();
+                reject(new Error(friendlyYtDlpError(last || `yt-dlp exited with code ${code}`)));
+            });
+        };
+        start();
     });
 }
 
